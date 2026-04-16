@@ -1,0 +1,37 @@
+import pygame
+import sys
+
+def main():
+    pygame.init()
+
+    # Tamaño de la ventana
+    ANCHO = 600
+    ALTO = 400
+    pantalla = pygame.display.set_mode((ANCHO, ALTO))
+    pygame.display.set_caption("Mi primer juego en Python")
+
+    # Colores (RGB)
+    BLANCO = (255, 255, 255)
+    MARRON = (139, 69, 19)
+
+    # Fuente
+    fuente = pygame.font.SysFont(None, 48)
+
+    # Crear texto
+    texto = fuente.render("Hola Mundo!", True, MARRON)
+    text_rect = texto.get_rect(center=(ANCHO // 2, ALTO // 2))
+
+    # Bucle principal
+    while True:
+        for evento in pygame.event.get():
+            if evento.type == pygame.QUIT:
+                pygame.quit()
+                sys.exit()
+
+        pantalla.fill(BLANCO)  # fondo blanco
+        pantalla.blit(texto, text_rect)  # dibujar texto
+
+        pygame.display.flip()  # actualizar pantalla
+
+if __name__ == "__main__":
+    main()
